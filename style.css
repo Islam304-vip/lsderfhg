@@ -1,0 +1,100 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #dfe9f3, #ffffff);
+    margin: 0;
+    padding: 20px;
+}
+
+h1, h2 {
+    animation: fade 1.5s ease-in-out;
+}
+
+/* Плавное появление */
+@keyframes fade {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Общие стили div */
+div {
+    position: absolute;
+    padding: 10px;
+    border: 2px solid #333;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #aaa;
+    transition: transform .3s, box-shadow .3s;
+}
+
+/* Эффект наведения */
+div:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px #666;
+}
+
+/* ----------- ЗАДАНИЕ 1: overflow ----------- */
+
+#scroll {
+    overflow: scroll;
+    top: 10%;
+    bottom: 10%;
+    left: 0;
+    right: 20%;
+    background: #f9ffe6;
+    border-color: #8bb900;
+}
+
+#hidden {
+    overflow: hidden;
+    top: 32%;
+    left: 10%;
+    width: 150px;
+    height: 97px;
+    background: #ffe6e6;
+    border-color: #cc3333;
+}
+
+#visible {
+    overflow: visible;
+    top: 100px;
+    right: 50px;
+    max-width: 150px;
+    max-height: 97px;
+    background: #e6f0ff;
+    border-color: #0044cc;
+}
+
+/* ----------- ЗАДАНИЕ 2: clip ----------- */
+
+#div1, 
+#div2 {
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, #ffcc66, #ff9966);
+    border: 3px solid #cc6600;
+    animation: pulse 3s infinite ease-in-out;
+}
+
+/* Пульсация */
+@keyframes pulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+#div1 {
+    top: 380px;
+    left: 50px;
+}
+
+#div2 {
+    top: 380px;
+    left: 300px;
+
+    /* Обрезаю прямоугольником */
+    clip: rect(20px, 120px, 120px, 20px);
+
+    /* Добавляю акцент цветом */
+    background: linear-gradient(135deg, #66ccff, #3366ff);
+    border-color: #003399;
+}
